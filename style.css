@@ -85,11 +85,85 @@ body {
     text-decoration: none;
     padding: 0.8rem 1.6rem;
     border: 2px solid var(--ink);
+    text-align: center;
 }
 .btn--rust {
     background: var(--rust);
     color: var(--cream);
     box-shadow: 4px 4px 0 var(--ink);
+}
+
+.section {
+    padding: 8rem 14rem;
+}
+
+.hero {
+    padding: 8rem 4rem 9.6rem;
+    border-bottom: 2px solid var(--ink);
+    position: relative;
+    overflow: hidden;
+}
+.hero__plant-right {
+    position: absolute;
+    top: 0;
+    right: -8rem;
+    z-index: -99;
+}
+.hero__plant-left {
+    position: absolute;
+    bottom: -6rem;
+    left: -8rem;
+    z-index: -99;
+}
+.hero__content {
+    margin-inline: 10em;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5em;
+}
+.hero__lead {
+    width: 50rem;
+}
+.hero__actions {
+    display: flex;
+    align-items: center;
+    gap: 2em;
+}
+
+.eyebrow {
+    font-family: "Quicksand", sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    margin-block-end: 0.5rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--rust);
+}
+.hero h1 {
+    font-family: "Quicksand", sans-serif;
+    font-weight: 700;
+    font-size: 5rem;
+    line-height: 1.2;
+}
+.hl {
+    padding: 0 1.5rem;
+    border: 2px solid var(--ink);
+}
+.hl--yellow {
+    background: var(--yellow);
+    text-wrap: nowrap;
+}
+.hl--pink {
+    background: var(--pink);
+}
+.btn--ink {
+    background: var(--ink);
+    color: var(--cream);
+    box-shadow: 6px 6px 0 var(--rust);
+}
+.btn--outline {
+    background: transparent;
+    color: var(--ink);
 }
 
 @media (max-width: 768px) {
@@ -120,5 +194,27 @@ body {
     }
     .site-nav a {
         margin: 0;
+    }
+    .hero__content {
+        align-items: center;
+        gap: 2em;
+        margin: unset;
+    }
+    .hero__lead {
+        width: 70%;
+        text-align: center;
+    }
+    .hero__actions {
+        width: stretch;
+        gap: 0.5em;
+        flex-direction: column;
+    }
+    .hero__actions > a {
+        align-self: stretch;
+        text-align: center;
+        gap: 1.5em;
+    }
+    .btn--ink {
+        margin-block-end: 1rem;
     }
 }

@@ -1,0 +1,12 @@
+<svg width="256" height="416" viewBox="0 0 256 416" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M128 392V80" stroke-width="9.6" stroke-linecap="round" stroke="#C4E2B4"/>
+<path d="M128 320C72 312 48 288 40 256C88 248 120 272 128 320Z" stroke-width="8.8" stroke-linejoin="round" stroke="#C4E2B4"/>
+<path d="M128 288C184 280 208 256 216 224C168 216 136 240 128 288Z" stroke-width="8.8" stroke-linejoin="round" stroke="#C4E2B4"/>
+<path d="M128 256C72 248 48 224 40 192C88 184 120 208 128 256Z" stroke-width="8.8" stroke-linejoin="round" stroke="#C4E2B4"/>
+<path d="M128 224C184 216 208 192 216 160C168 152 136 176 128 224Z" stroke-width="8.8" stroke-linejoin="round" stroke="#C4E2B4"/>
+<path d="M128 192C72 184 48 160 40 128C88 120 120 144 128 192Z" stroke-width="8.8" stroke-linejoin="round" stroke="#C4E2B4"/>
+<path d="M128 160C184 152 208 128 216 96C168 88 136 112 128 160Z" stroke-width="8.8" stroke-linejoin="round" stroke="#C4E2B4"/>
+<path d="M128 128C72 120 48 96 40 64C88 56 120 80 128 128Z" stroke-width="8.8" stroke-linejoin="round" stroke="#C4E2B4"/>
+<path d="M128 96C184 88 208 64 216 32C168 24 136 48 128 96Z" stroke-width="8.8" stroke-linejoin="round" stroke="#C4E2B4"/>
+<path d="M152 56C152 69.2548 141.255 80 128 80C114.745 80 104 69.2548 104 56C104 42.7452 114.745 32 128 32C141.255 32 152 42.7452 152 56Z" stroke-width="9.6" stroke="#C4E2B4"/>
+</svg>
