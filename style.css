@@ -166,6 +166,26 @@ body {
     color: var(--ink);
 }
 
+.marquee {
+    background: var(--yellow);
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    padding: 1.5rem 2.4rem;
+    font-family: "Quicksand", sans-serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.marquee span {
+    color: var(--rust);
+    margin: 0 2.4rem;
+}
+.marquee p {
+    overflow: hidden;
+}
+
 @media (max-width: 768px) {
     .site-header {
         flex-direction: column;
