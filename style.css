@@ -29,23 +29,20 @@ body {
     color: var(--ink);
     background: var(--cream);
     width: 100%;
-    /*max-width: 144rem;*/
     margin: 0 auto;
 }
 /*                   HEADER              */
 .site-header {
-    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     padding: 1.6rem 4rem;
     border-bottom: 2px solid var(--ink);
 }
 
 .site-nav {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    margin: auto;
+    display: flex;
+    justify-content: space-around;
     width: 40rem;
     height: 4rem;
     line-height: 4rem;
@@ -53,10 +50,6 @@ body {
 }
 
 .site-header .btn {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    right: 4rem;
     margin-top: auto;
     margin-bottom: auto;
     height: 3.6rem;
@@ -101,25 +94,21 @@ body {
 
 @media (max-width: 768px) {
     .site-header {
-        position: static;
-        padding: 0;
+        flex-direction: column;
         padding-block-start: 1em;
         padding-block-end: 2em;
-        display: block;
         width: 100%;
-        /*min-height: 80dvh;*/
     }
     .site-header > * {
-        position: static;
-        display: block;
         text-align: center;
     }
     .site-header .btn {
-        position: static;
         margin-inline: 1em;
         text-align: center;
+        align-self: stretch;
     }
     .site-nav {
+        flex-direction: column;
         text-align: center;
         margin: 0;
         margin-block: 1em;
@@ -128,8 +117,6 @@ body {
     }
     .site-nav > * {
         margin: 0;
-        display: block;
-        position: static;
     }
     .site-nav a {
         margin: 0;
