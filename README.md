@@ -1,53 +1,98 @@
-# Responsive Navbar with CSS Breakpoints
+# Clove Hair Salon landing page
 
-A small practice project for building a responsive site header with plain HTML and CSS. The navbar uses absolute positioning on desktop. Below `768px`, a single media query turns it into a stacked, centered mobile layout.
+A static landing page for Clove, an Aveda concept salon in the East Village, built with plain HTML and CSS. I made it to practice page layout with flexbox. One media query at `768px` switches the page from the desktop layout to a single-column mobile layout.
 
 ## Preview
 
 ### Desktop (above 768px)
 
-The logo sits on the left, the nav links are centered, and the **Book** button is on the right.
-
-![Desktop layout](snapshot/%3Emedium.png)
+![Desktop layout](snapshot/desktop.png)
 
 ### Mobile (768px and below)
 
-All items stack vertically and are centered. The **Book** button stretches across the full width.
+![Mobile layout](snapshot/mobile.png)
 
-![Mobile layout](snapshot/%3Cmedium.png)
+## Page sections
 
-To see the breakpoint in action, open DevTools, turn on the device toolbar (`Ctrl+Shift+M`), and resize past `768px`.
+| Section | Class          | Content                                                     |
+| ------- | -------------- | ----------------------------------------------------------- |
+| Header  | `.site-header` | Logo, navigation links, and a Book button                   |
+| Hero    | `.hero`        | Headline, intro text, two call-to-action buttons, plant art |
+| Marquee | `.marquee`     | A yellow band with current promotions                       |
+| Ritual  | `.ritual`      | Four numbered cards for the steps of a salon visit          |
+| Team    | `.team`        | Five stylist cards with role, bio, and prices               |
+| Visit   | `.visit`       | Address, opening hours, and booking links                   |
+| Footer  | `.site-footer` | Logo, address, and copyright                                |
 
-## How it works
+## How the layout works
 
-### Desktop layout
+### Desktop
 
-`.site-header` is `position: relative`. That makes it the anchor for its absolutely positioned children:
+Flexbox handles the layout of every section except the marquee, which is a single line of text. The main rules:
 
-| Element     | Technique                                                                                             |
-| ----------- | ----------------------------------------------------------------------------------------------------- |
-| `.logo`     | Stays in normal flow, so it sets the header height                                                    |
-| `.site-nav` | `position: absolute` with `inset: 0` and `margin: auto` to center it both ways                        |
-| `.btn`      | `position: absolute`, `right: 4rem`, `top/bottom: 0` and `margin-block: auto` to center it vertically |
+- `.site-header` uses `justify-content: space-between`. The logo goes to the left edge, the Book button goes to the right edge, and the nav sits between them.
+- `.hero__content` is a flex column. `.hero__actions` puts the two buttons side by side in a row.
+- `.ritual__cards` uses `flex-wrap: wrap`, and each card has `flex: 1 1 22rem`. All four cards fit in one row on a wide screen.
+- `.team__grid` builds two rows with flexbox. Row 1 holds the wide card for Giovanna and one normal card. Row 2 holds three normal cards.
+- `.visit` puts the address, hours, and booking columns side by side with `justify-content: space-around`.
+- `.site-footer` is a flex column with `align-items: center`.
 
-### Mobile layout (`max-width: 768px`)
+The plant images in the hero are the only elements that use `position: absolute`. They are decoration and sit behind the text with a negative `z-index`.
 
-The media query puts every element back into normal flow:
+### The team grid
 
-- `position: static` on the header, its direct children (`.site-header > *`), and the nav links
-- `display: block` so each item takes its own row
-- `text-align: center` to center the content
-- The width and height set on `.site-nav` are cleared with `unset`
+The team cards use a 3-column width that I calculate with `calc()`. Every row has `1rem` gaps.
+
+```css
+.team-card {
+  flex: 1 1 calc((100% - 2rem) / 3);
+}
+.team-card--wide {
+  flex: 2 1 calc((200% - 1rem) / 3);
+}
+```
+
+A normal card is one column wide, so three cards and two gaps fill a row. The wide card is two columns plus one gap wide. With one normal card next to it, the row is full, so the next card wraps to row 2. The edges of both rows line up.
 
 > [!NOTE]
-> A media query adds **no specificity**. The desktop rule `.site-header .btn` has two classes, so it beats a generic `.site-header *` reset. To override it, the mobile query repeats the same `.site-header .btn` selector. Because it has equal specificity and comes later in the file, it wins.
+> The `/ 3` has to be inside `calc()`. When I wrote `calc(100% - 2rem) / 3`, the browser treated the whole `flex` rule as invalid and dropped it. Every card then fell back to `flex: 0 1 auto` and became as wide as its text.
+
+### Mobile (`max-width: 768px`)
+
+The project allows only one breakpoint, so all mobile changes are in a single media query:
+
+- The header becomes a column. The Book button gets `align-self: stretch` and fills the width.
+- The hero text is centered, and the two buttons stack and fill the width.
+- Each ritual card gets `flex: 1 1 calc(50% - 1rem)` with `min-width: 22rem`. The cards form a 2x2 grid. When two cards no longer fit side by side, they drop to one column.
+- `.team__grid` and `.team-card__chips` switch to `flex-direction: column`, so every stylist card takes the full width.
+- `.visit` becomes a column, and the section padding shrinks from `8rem 14.4rem` to `4rem 2.4rem`.
+
+## Flex shorthand
+
+I use `flex: <grow> <shrink> <basis>` in many places. Here is what each value does:
+
+| Property      | Meaning                                                               |
+| ------------- | --------------------------------------------------------------------- |
+| `flex-basis`  | Starting width of the item before free space is shared                |
+| `flex-grow`   | How much leftover space in the row the item takes, relative to others |
+| `flex-shrink` | How much the item shrinks when the row is too narrow                  |
+
+## Project structure
+
+```
+.
+├── index.html     # page markup
+├── style.css      # base styles, desktop layout, and the 768px media query
+├── assets/        # plant illustrations, stylist icons, footer logo
+└── snapshot/      # screenshots for each breakpoint
+```
 
 ## Tech
 
 - HTML5
-- CSS3 (custom properties, media queries)
+- CSS3: flexbox, custom properties, `calc()`, `clamp()`, media queries
 - Google Fonts: [Quicksand](https://fonts.google.com/specimen/Quicksand) and [DM Sans](https://fonts.google.com/specimen/DM+Sans)
 
-## Reference Design
+## Reference design
 
-[Clove Beauty & Hair Salon Figma template](https://figmatemplify.net/component/clove-beauty-hair-salon-figma-landing-page-free-template).
+[Clove Beauty & Hair Salon Figma template](https://figmatemplify.net/component/clove-beauty-hair-salon-figma-landing-page-free-template)
