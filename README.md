@@ -42,15 +42,6 @@ The media query puts every element back into normal flow:
 > [!NOTE]
 > A media query adds **no specificity**. The desktop rule `.site-header .btn` has two classes, so it beats a generic `.site-header *` reset. To override it, the mobile query repeats the same `.site-header .btn` selector. Because it has equal specificity and comes later in the file, it wins.
 
-## Project structure
-
-```
-.
-├── index.html      # Header markup: logo, nav, CTA button
-├── style.css       # Base styles, desktop layout, and the 768px breakpoint
-└── snapshot/       # Screenshots for each breakpoint
-```
-
 ## Tech
 
 - HTML5
