@@ -168,7 +168,6 @@ body {
 
 .marquee {
     background: var(--yellow);
-    border-top: 2px solid var(--ink);
     border-bottom: 2px solid var(--ink);
     padding: 1.5rem 2.4rem;
     font-family: "Quicksand", sans-serif;
