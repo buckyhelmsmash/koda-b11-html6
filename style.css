@@ -1,0 +1,137 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+html {
+    font-size: 62.5%;
+}
+
+:root {
+    --ink: #241e1a; /* near-black, borders & text */
+    --cream: #faf5e9; /* page background */
+    --rust: #bc4d28; /* accent buttons */
+    --yellow: #efad32; /* marquee band */
+    --pink: #f3cee5;
+    --peach: #fcd4c3;
+    --green: #c4e2b4;
+    --blue: #bee6f3;
+    --plum: #733160;
+    --muted: #625d56; /* secondary text */
+    --yellow-pale: #fae7b3;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    font-size: 1.6rem;
+    color: var(--ink);
+    background: var(--cream);
+    width: 100%;
+    /*max-width: 144rem;*/
+    margin: 0 auto;
+}
+/*                   HEADER              */
+.site-header {
+    position: relative;
+    padding: 1.6rem 4rem;
+    border-bottom: 2px solid var(--ink);
+}
+
+.site-nav {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: auto;
+    width: 40rem;
+    height: 4rem;
+    line-height: 4rem;
+    text-align: center;
+}
+
+.site-header .btn {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 4rem;
+    margin-top: auto;
+    margin-bottom: auto;
+    height: 3.6rem;
+    line-height: 1.6rem;
+}
+
+.site-nav a {
+    margin-inline-start: 2.8rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: "Quicksand", sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+}
+
+.logo {
+    color: var(--ink);
+    text-decoration: none;
+    font-family: "Quicksand", sans-serif;
+    font-weight: 600;
+    font-size: 3.4rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+.btn {
+    font-family: "Quicksand", sans-serif;
+    font-weight: 600;
+    font-size: 1.04rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.8rem 1.6rem;
+    border: 2px solid var(--ink);
+}
+.btn--rust {
+    background: var(--rust);
+    color: var(--cream);
+    box-shadow: 4px 4px 0 var(--ink);
+}
+
+@media (max-width: 768px) {
+    .site-header {
+        position: static;
+        padding: 0;
+        padding-block-start: 1em;
+        padding-block-end: 2em;
+        display: block;
+        width: 100%;
+        /*min-height: 80dvh;*/
+    }
+    .site-header > * {
+        position: static;
+        display: block;
+        text-align: center;
+    }
+    .site-header .btn {
+        position: static;
+        margin-inline: 1em;
+        text-align: center;
+    }
+    .site-nav {
+        text-align: center;
+        margin: 0;
+        margin-block: 1em;
+        width: unset;
+        height: unset;
+    }
+    .site-nav > * {
+        margin: 0;
+        display: block;
+        position: static;
+    }
+    .site-nav a {
+        margin: 0;
+    }
+}
